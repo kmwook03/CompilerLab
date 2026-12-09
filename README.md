@@ -16,3 +16,12 @@ Studied under Professor Gyun Woo
 * [Lab 09: Abstract Syntax Tree](./labs/lab09/)
 * [Lab 10: Make Environment](./labs/lab10/)
 * [Lab 11: Built-In Functions](./labs/lab11/)
+* [Lab 12: Code Generation](./labs/lab12/)
+
+## Term Project
+
+* [Term Project: Mini Compiler](./mini_comp/)
+
+## Environment
+
+* [tvm by gyun woo](./tvm/)
