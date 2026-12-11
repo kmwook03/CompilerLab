@@ -21,7 +21,3 @@ Studied under Professor Gyun Woo
 ## Term Project
 
 * [Term Project: Mini LISP](./myLisp/)
-
-## Environment: Tiny VM
-
-* [tvm by gyun woo](./tvm/)
