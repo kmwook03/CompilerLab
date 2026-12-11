@@ -1,0 +1,11 @@
+[2 3 8 1 9]
+23
+type error: nth: argument 2 expects int, got str
+{1 2 3 4}
+{1 2 3 4 5}
+{3 4}
+{1 2}
+#t
+{3 4 5 6}
+{3 4 5}
+(1 2 3 4)

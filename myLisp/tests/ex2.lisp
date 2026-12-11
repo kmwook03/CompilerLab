@@ -1,0 +1,22 @@
+; 4.2 클래스, 상속, 동적 디스패치
+(class Account ((owner str) (balance int))
+  (def deposit ((amt int)) (put self balance (+ balance amt)))
+  (def (withdraw bool) ((amt int))
+    (cond ((> amt balance) #f)
+          (#t (put self balance (- balance amt)) #t)))
+  (def describe () (print owner "has" balance)))
+
+(class Savings Account ((rate int))
+  (def addInterest () (put self balance (+ balance (/ (* balance rate) 100))))
+  (def describe () (print owner "saves" balance "at" rate "%")))
+
+(= a (new Account "kim" 100))
+(= s (new Savings "lee" 1000 5))
+(send a deposit 50)
+(send a withdraw 500)
+(send s addInterest)
+(send a describe)
+(send s describe)
+(get s balance)
+(new Account "park" "zero")
+(send a fly)

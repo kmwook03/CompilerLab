@@ -1,0 +1,6 @@
+#f
+kim has 150
+lee saves 1050 at 5 %
+1050
+type error: new Account: field balance expects int, got str
+type error: Account has no method fly

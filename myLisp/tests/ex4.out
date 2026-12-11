@@ -1,0 +1,15 @@
+15
+(a b c)
+"single"
+neg zero pos
+#t
+type error: and: argument 1 expects bool, got int
+error: +: argument 2 expects int, got str
+error: id: return expects int, got str
+error: k: expects int, got str
+error: /: division by zero
+25
+14
+type error: norm: argument 1 expects Point, got int
+#<P3 x=1 y=2 z=3>
+error: Point has no method fly
