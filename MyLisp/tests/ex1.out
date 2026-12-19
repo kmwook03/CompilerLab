@@ -1,0 +1,4 @@
+3628800
+(1 4 9 16)
+type error: fact: argument 1 expects int, got str
+type error: n: expects int, got bool
