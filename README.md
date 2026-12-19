@@ -20,4 +20,4 @@ Studied under Professor Gyun Woo
 
 ## Term Project
 
-* [Term Project: My LISP](./myLisp/)
+* [Term Project: MyLisp](./MyLisp/)
