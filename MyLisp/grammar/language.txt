@@ -292,57 +292,62 @@ gradual typing
 
 4.1 타입이 있는 재귀와 고차 함수
 
-    (def (fact int) ((n int))
-      (if (== n 0) 1 (* n (fact (- n 1)))))
+    (def (digits int) ((n int))
+      (if (< n 10) n (+ (% n 10) (digits (/ n 10)))))
 
-    (def map ((f fn) (xs list))
-      (if (null xs) () (cons (f (car xs)) (map f (cdr xs)))))
+    (def (root int) ((n int))
+      (if (< n 10) n (root (digits n))))
 
-    (fact 10)
-    (map (lambda ((x int)) (* x x)) (list 1 2 3 4))
-    (fact "ten")
-    (= (n int) 5)
-    (= n #t)
+    (def keep ((p fn) (xs list))
+      (cond ((null xs) ())
+            ((p (car xs)) (cons (car xs) (keep p (cdr xs))))
+            (#t (keep p (cdr xs)))))
+
+    (root 987654321)
+    (keep (lambda ((x int)) (== (root x) 7)) (list 16 23 43 52 61 99))
+    (root "nine")
+    (= (lucky int) 7)
+    (= lucky #t)
 
   출력:
 
-    3628800
-    (1 4 9 16)
-    type error: fact: argument 1 expects int, got str
-    type error: n: expects int, got bool
+    9
+    (16 43 52 61)
+    type error: root: argument 1 expects int, got str
+    type error: lucky: expects int, got bool
 
 4.2 클래스, 상속, 동적 디스패치
 
-    (class Account ((owner str) (balance int))
-      (def deposit ((amt int)) (put self balance (+ balance amt)))
-      (def (withdraw bool) ((amt int))
-        (cond ((> amt balance) #f)
-              (#t (put self balance (- balance amt)) #t)))
-      (def describe () (print owner "has" balance)))
+    (class Plant ((name str) (height int))
+      (def water ((ml int)) (put self height (+ height (/ ml 10))))
+      (def (trim bool) ((cm int))
+        (cond ((> cm height) #f)
+              (#t (put self height (- height cm)) #t)))
+      (def describe () (print name "is" height "cm")))
 
-    (class Savings Account ((rate int))
-      (def addInterest () (put self balance (+ balance (/ (* balance rate) 100))))
-      (def describe () (print owner "saves" balance "at" rate "%")))
+    (class Cactus Plant ((spines int))
+      (def water ((ml int)) (put self spines (+ spines 1)))
+      (def describe () (print name "is" height "cm with" spines "spines")))
 
-    (= a (new Account "kim" 100))
-    (= s (new Savings "lee" 1000 5))
-    (send a deposit 50)
-    (send a withdraw 500)
-    (send s addInterest)
-    (send a describe)
-    (send s describe)
-    (get s balance)
-    (new Account "park" "zero")
-    (send a fly)
+    (= p (new Plant "basil" 12))
+    (= c (new Cactus "spiky" 30 100))
+    (send p water 50)
+    (send p trim 40)
+    (send c water 500)
+    (send p describe)
+    (send c describe)
+    (get c spines)
+    (new Plant "mint" "tall")
+    (send p sing)
 
   출력:
 
     #f
-    kim has 150
-    lee saves 1050 at 5 %
-    1050
-    type error: new Account: field balance expects int, got str
-    type error: Account has no method fly
+    basil is 17 cm
+    spiky is 30 cm with 101 spines
+    101
+    type error: new Plant: field height expects int, got str
+    type error: Plant has no method sing
 
 4.3 벡터와 집합
 

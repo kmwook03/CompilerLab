@@ -1,12 +1,17 @@
 ; 타입이 있는 재귀와 고차 함수
-(def (fact int) ((n int))
-  (if (== n 0) 1 (* n (fact (- n 1)))))
+(def (digits int) ((n int))
+  (if (< n 10) n (+ (% n 10) (digits (/ n 10)))))
 
-(def map ((f fn) (xs list))
-  (if (null xs) () (cons (f (car xs)) (map f (cdr xs)))))
+(def (root int) ((n int))
+  (if (< n 10) n (root (digits n))))
 
-(fact 10)
-(map (lambda ((x int)) (* x x)) (list 1 2 3 4))
-(fact "ten")
-(= (n int) 5)
-(= n #t)
+(def keep ((p fn) (xs list))
+  (cond ((null xs) ())
+        ((p (car xs)) (cons (car xs) (keep p (cdr xs))))
+        (#t (keep p (cdr xs)))))
+
+(root 987654321)
+(keep (lambda ((x int)) (== (root x) 7)) (list 16 23 43 52 61 99))
+(root "nine")
+(= (lucky int) 7)
+(= lucky #t)

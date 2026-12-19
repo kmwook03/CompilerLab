@@ -62,24 +62,29 @@ flex와 bison으로 만든 LISP 인터프리터입니다. 이름은 MyLisp으로
 
 테스트 코드(ex1) :
     ; 4.1 타입이 있는 재귀와 고차 함수
-    (def (fact int) ((n int))
-      (if (== n 0) 1 (* n (fact (- n 1)))))
+    (def (digits int) ((n int))
+      (if (< n 10) n (+ (% n 10) (digits (/ n 10)))))
 
-    (def map ((f fn) (xs list))
-      (if (null xs) () (cons (f (car xs)) (map f (cdr xs)))))
+    (def (root int) ((n int))
+      (if (< n 10) n (root (digits n))))
 
-    (fact 10)
-    (map (lambda ((x int)) (* x x)) (list 1 2 3 4))
-    (fact "ten")
-    (= (n int) 5)
-    (= n #t)
+    (def keep ((p fn) (xs list))
+      (cond ((null xs) ())
+            ((p (car xs)) (cons (car xs) (keep p (cdr xs))))
+            (#t (keep p (cdr xs)))))
+
+    (root 987654321)
+    (keep (lambda ((x int)) (== (root x) 7)) (list 16 23 43 52 61 99))
+    (root "nine")
+    (= (lucky int) 7)
+    (= lucky #t)
 
 예시 출력:
     $ ./mylisp tests/ex1.lisp
-    3628800
-    (1 4 9 16)
-    type error: fact: argument 1 expects int, got str
-    type error: n: expects int, got bool
+    9
+    (16 43 52 61)
+    type error: root: argument 1 expects int, got str
+    type error: lucky: expects int, got bool
 
 
 5. REMARKS
